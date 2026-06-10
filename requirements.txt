@@ -7,3 +7,6 @@ scipy
 streamlit-agraph
 pyvis
 python-dotenv
+protobuf<5.0.0
+torch
+torchvision
