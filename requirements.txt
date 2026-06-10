@@ -1,0 +1,9 @@
+streamlit
+neo4j
+chromadb
+google-genai
+sentence-transformers
+scipy
+streamlit-agraph
+pyvis
+python-dotenv
