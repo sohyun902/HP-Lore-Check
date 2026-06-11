@@ -29,6 +29,7 @@ except Exception:
     pass
 
 from google import genai
+import google.genai.errors as genai_errors
 
 import streamlit as st
 
@@ -42,7 +43,7 @@ from lore_validators import validation_on_claims, validation_on_entities
 load_dotenv()
 
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
-REQUEST_SLEEP_SECONDS = float(os.getenv("LORE_CHECK_REQUEST_SLEEP_SECONDS", "15"))
+REQUEST_SLEEP_SECONDS = float(os.getenv("LORE_CHECK_REQUEST_SLEEP_SECONDS", "5"))
 
 if GOOGLE_API_KEY:
     gemini_client_model = genai.Client(api_key=GOOGLE_API_KEY)
@@ -104,7 +105,7 @@ def run_lore_check_pipeline(sentence: str, llm_model: str = "gemini", display_te
     if llm_model != "gemini" or not gemini_client_model:
         return None
 
-    max_retries = 1
+    max_retries = 3
     backoff_seconds = REQUEST_SLEEP_SECONDS
     llm_response_text = ""
 
@@ -122,7 +123,7 @@ def run_lore_check_pipeline(sentence: str, llm_model: str = "gemini", display_te
 
         if attempt < max_retries:
             time.sleep(backoff_seconds)
-            backoff_seconds = min(backoff_seconds * 2, 8.0)
+            backoff_seconds *= 2
 
     if not llm_response_text:
         return None
