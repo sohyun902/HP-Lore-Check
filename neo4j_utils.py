@@ -1,8 +1,9 @@
 from neo4j import GraphDatabase
+import os
 
-URI = "neo4j+s://3b631dc0.databases.neo4j.io"
-USER = "3b631dc0"
-PASSWORD = "59-ytAZ0wHJ7F1m32IvDHVd0Mkiu6JEOU-sdSBh0ePo"
+URI = os.getenv("NEO4J_URI")
+USER = os.getenv("NEO4J_USER")
+PASSWORD = os.getenv("NEO4J_PASSWORD")
 
 driver = GraphDatabase.driver(URI, auth=(USER, PASSWORD))
 
