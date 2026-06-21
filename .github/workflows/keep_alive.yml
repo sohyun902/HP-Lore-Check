@@ -1,0 +1,29 @@
+name: Neo4j AuraDB Keep-Alive
+
+# 매일 한국 시간 오전 9시(UTC 0시)에 자동 실행 + 수동 실행 버튼 활성화
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 코드 불러오기
+        uses: actions/checkout@v3
+
+      - name: 파이썬 환경 세팅
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Neo4j 드라이버 설치
+        run: pip install neo4j
+
+      - name: DB 깨우기 스크립트 실행
+        env:
+          NEO4J_URI: ${{ secrets.NEO4J_URI }}
+          NEO4J_USER: ${{ secrets.NEO4J_USER }}
+          NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+        run: python keep_alive.py
