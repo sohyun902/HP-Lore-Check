@@ -15,7 +15,7 @@
 * 입력 텍스트 내의 다양한 별칭 및 오표기를 지식 DB 내의 공식 명칭으로 자동 매핑하는 정규화 레이어(`name_mappings.py`)가 포함되어 있습니다.
 
 ### 2. 하이브리드 설정 검증 아키텍처 (Hybrid Lore Logic Check)
-* **강한 오류 검증 (Neo4j)**: 그래프 DB 상의 인물 생사 상태, 아이템 소유권 이력, 조직 소속 여부 등의 팩트 체인을 추적하여 명시적인 세계관 붕괴 및 모순(Conflict)을 즉각 탐지합니다.
+* **강한 오류 검증 (Neo4j)**: 그래프 DB 상의 인물 생사 상태, 아이템 소유권 이력, 조직 소속 여부 등의 팩트 체인을 추적하여 명시적인 모순을 탐지합니다.
 * **약한 오류 검증 (ChromaDB + NLI)**: 아카이브에 적재된 인물의 성격, 사건의 세부 뉘앙스 등 정형화하기 어려운 묘사를 벡터 데이터베이스에서 검색한 후, Cross-Encoder 기반 NLI(자연어 추론) 모델을 통해 모순 확률(Contradiction Score)을 연산합니다.
 
 ### 3. 인터랙티브 타임라인 시각화 (Dynamic Knowledge Graph Visualizer)
@@ -33,9 +33,10 @@
 ├── main.py                # Streamlit UI 엔진 및 메인 파이프라인 제어 컨트롤러
 ├── llm_prompts.py         # 2-Phase 엔티티 및 로어 클레임 정보 추출 프롬프트 설계
 ├── lore_validators.py     # Neo4j 규칙 기반 검증 및 Cross-Encoder NLI 모순 검증 엔진
+├── scenario_segmentation.py # 시나리오 텍스트 파싱
 ├── graph_view.py          # 인터랙티브 지식 그래프 시각화 렌더러
 ├── ChromaDB_utils.py      # ChromaDB 컬렉션 제어, 문장 임베딩 및 리랭커 유틸리티
-├── graph_query_utils.py   # 특정 시점의 사건이나 인물 타임라인을 조회
+├── graph_query_utils.py   # 특정 시점의 사건이나 인물 타임라인 조회
 ├── neo4j_utils.py         # Neo4j 데이터베이스 연결(Driver) 및 세션 관리 유틸리티
 ├── db_update.py           # 검증 완료 데이터를 Neo4j 및 ChromaDB에 업데이트
 ├── delete_update.py       # 가상 샌드박스 테스트 데이터 안전 초기화 
@@ -51,6 +52,7 @@ git clone https://github.com/sohyun902/lore-check.git
 cd lore-check
 ```
 ### 2. 가상환경 구성 및 의존성 패키지 설치
+본 프로젝트는 Python 3.11.2 환경에서 개발되었습니다.
 ```bash
 # 가상환경 생성
 python -m venv venv
@@ -69,7 +71,7 @@ pip install -r requirements.txt
 ```env
 GOOGLE_API_KEY="YOUR_API_KEY"
 NEO4J_URI="보고서 Appendix 참조"
-NEO4J_USER="neo4j"
+NEO4J_USER="보고서 Appendix 참조"
 NEO4J_PASSWORD="보고서 Appendix 참조"
 ```
 
