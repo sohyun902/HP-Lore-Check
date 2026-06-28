@@ -12,7 +12,7 @@ USER = os.getenv("NEO4J_USER")
 PASSWORD = os.getenv("NEO4J_PASSWORD")
 
 # ==========================================
-# 2. 데이터 파일 경로 설정 (스크립트와 같은 폴더에 있다고 가정)
+# 2. 데이터 파일 경로 설정 
 # ==========================================
 NODES_CSV_PATH = './Neo4j_backup/neo4j_nodes.csv'
 RELATIONSHIPS_CSV_PATH = './Neo4j_backup/neo4j_relationships.csv'
@@ -30,7 +30,7 @@ def is_safe_nan(value):
         return False
 
 def parse_and_clean_properties(prop_string):
-    """문자열 형태의 딕셔너리를 파싱하고 내부의 불필요한 결측치(nan)를 완전히 청소합니다."""
+    """문자열 형태의 딕셔너리를 파싱하고 내부의 불필요한 결측치(nan) clean."""
     if is_safe_nan(prop_string):
         return {}
 
