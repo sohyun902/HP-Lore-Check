@@ -30,7 +30,7 @@ def is_safe_nan(value):
         return False
 
 def parse_and_clean_properties(prop_string):
-    """문자열 형태의 딕셔너리를 파싱하고 내부의 불필요한 결측치(nan) clean."""
+    """문자열 형태의 딕셔너리를 파싱하고 내부의 불필요한 결측치(nan)를 청소합니다."""
     if is_safe_nan(prop_string):
         return {}
 
