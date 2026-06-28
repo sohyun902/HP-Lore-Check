@@ -213,4 +213,4 @@ def segment_for_llm_input(text: str) -> List[Dict]:
     return output
 
 # 예시
-print(segment_for_llm_input("Hermione is a member of Dumbledore's Army. Harry Potter acts as an evil and arrogant person. He is a troublemaker and enjoys to bully weak friends."))
+# print(segment_for_llm_input("Hermione is a member of Dumbledore's Army. Harry Potter acts as an evil and arrogant person. He is a troublemaker and enjoys to bully weak friends."))
